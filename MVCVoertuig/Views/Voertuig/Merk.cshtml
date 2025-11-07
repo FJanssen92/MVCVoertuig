@@ -1,0 +1,75 @@
+﻿@model IEnumerable<MVCVoertuig.Models.Voertuig>
+
+@{
+    ViewData["Title"] = "View";
+    var merk = ViewBag.Merk;
+}
+<br/>
+<car-info merk="@merk"></car-info>
+<br/>
+
+<h1>Merk</h1>
+
+<p>
+    <a asp-action="Create">Create New</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.VoertuigId)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Merk)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.MerkType)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Bouwjaar)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Km)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.VerkoopPrijs)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.AanwezigInShowroom)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.VoertuigId)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Merk)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.MerkType)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Bouwjaar)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Km)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.VerkoopPrijs)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.AanwezigInShowroom)
+            </td>
+            <td>
+                @Html.ActionLink("Edit", "Edit", new { /* id=item.PrimaryKey */ }) |
+                @Html.ActionLink("Details", "Details", new { /* id=item.PrimaryKey */ }) |
+                @Html.ActionLink("Delete", "Delete", new { /* id=item.PrimaryKey */ })
+            </td>
+        </tr>
+}
+    </tbody>
+</table>
